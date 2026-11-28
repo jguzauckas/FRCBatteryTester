@@ -7,6 +7,7 @@
 #define DAC_I2C_ADDRESS 0x62 // Default address for Adafruit MCP4725
 #define ADS_BATTERY_CURRENT_I2C_ADDRESS 0x48 // U6, ADDR to GND: HASS 400-S output (AIN0) vs. its reference (AIN1)
 #define ADS_BATTERY_VOLTAGE_I2C_ADDRESS 0x49 // U3, ADDR to 5V: battery sense wires, Sense+ divider on AIN0 minus Sense- divider on AIN1
+#define FAN_CONTROLLER_I2C_ADDRESS 0x10 // Uno R4 Minima fan controller (FanController sketch), on Wire1 (Qwiic)
 #define ADS_5V_RAIL_I2C_ADDRESS 0x4A // U26, ADDR to SDA: +5V rail wired straight to AIN0 (+/-6.144 V range)
 
 // Pin numbers follow the KiCad schematic (Arduino Uno R4 WiFi shield)
@@ -38,7 +39,7 @@ const SPISettings ADS8320_SPI_SETTINGS(2000000, MSBFIRST, SPI_MODE0); // DCLOCK 
 const unsigned int CURRENT_SETTLE_US = 150;
 const unsigned int TEMPERATURE_SETTLE_US = 3000; // ~9 time constants
 
-// Serial link to the host (Pi). Each loop sends one compact CSV data line (~370 characters, ~32 ms at
+// Serial link to the host (Pi). Each loop sends one compact CSV data line (~390 characters, ~34 ms at
 // 115200 baud). The old labeled format was ~1,000 characters, about 1 s per loop at 9600 baud, which slowed
 // every safety check and made match playback impossible. Raise SERIAL_BAUD (e.g. 921600) if the host keeps up;
 // both ends must match.
@@ -153,6 +154,23 @@ byte command_length = 0;
 bool command_overflow = false; // Line too long: ignore it up to the next newline
 
 const int MOSFET_COUNT = 32;
+
+// Fans. The Minima (FanController sketch) runs the three fans and measures their RPM; this board decides
+// the duty and reads the RPMs back over the Qwiic port (Wire1) through the level shifter. If this board
+// stops talking for 2 s (including while latched in shut_down), the Minima runs the fans at 100%.
+const byte FAN_COUNT = 3;
+const unsigned long FAN_UPDATE_MS = 250; // How often to send the duty and read the RPMs
+const uint8_t FAN_IDLE_DUTY = 30; // % when idle and cool
+const uint8_t FAN_FULL_DUTY = 100;
+const float FAN_FULL_TEMP_C = 35.0; // Any MOSFET at or above this: full speed
+const unsigned long FAN_RUN_ON_MS = 60000; // Keep full speed this long after the load stops (heatsink soak)
+uint8_t fan_duty = FAN_FULL_DUTY; // Last duty sent
+uint16_t fan_rpm[FAN_COUNT] = {0, 0, 0};
+int fan_status = -1; // Minima's status byte (bits 0-2 = fan stalled, bit 7 = its failsafe); -1 = no reply
+unsigned long last_fan_update_ms = 0;
+unsigned long last_load_ms = 0; // millis() when current was last flowing (0 = not since power-up)
+bool fan_controller_warned = false;
+uint8_t fan_stall_warned = 0; // Bit per fan, so each stall is reported once
 const float SHUNT_RESISTANCES[MOSFET_COUNT] = {0.0093, 0.0095, 0.0095, 0.0095, 
                                              0.0095, 0.0094, 0.0095, 0.0095,
                                              0.0095, 0.0095, 0.0096, 0.0096,
@@ -202,6 +220,7 @@ void setup() {
   initialize_mosfet_arrays();
 
   Wire.begin();
+  Wire1.begin(); // Qwiic port: fan controller
   SPI.begin();
 
   dac.begin(DAC_I2C_ADDRESS);
@@ -296,6 +315,7 @@ void loop() {
   log_data();
 
   read_commands();
+  update_fans();
 
   // Watchdog: if the host stops talking (crash, unplugged cable), stop sinking current.
   // The host must resend its "A<amps>" command at least every COMMAND_TIMEOUT_MS.
@@ -465,8 +485,71 @@ float temperature(float voltage) {
   return steinhart - 273.15;
 }
 
+// Every FAN_UPDATE_MS: pick a duty, send it to the Minima, and read back the RPMs and status.
+// Full speed while current flows, for FAN_RUN_ON_MS afterward, or while any MOSFET is at FAN_FULL_TEMP_C
+// or hotter; otherwise FAN_IDLE_DUTY. A missing controller or a stalled fan is a warning, not a shutdown:
+// the 60 C over-temperature trip still protects the MOSFETs.
+void update_fans() {
+  unsigned long now = millis();
+  if (current_requested > 0.0 || mosfet_current_total > 2.0) {
+    last_load_ms = now | 1; // | 1 so a millis() of exactly 0 doesn't read as "never"
+  }
+  if (now - last_fan_update_ms < FAN_UPDATE_MS) {
+    return;
+  }
+  last_fan_update_ms = now;
+
+  float hottest = -1000.0;
+  for (byte i = 0; i < MOSFET_COUNT; i++) {
+    if (mosfet_temperatures[i] != TEMPERATURE_FAULT && mosfet_temperatures[i] > hottest) {
+      hottest = mosfet_temperatures[i]; // TEMPERATURE_SATURATED (999) counts as hot
+    }
+  }
+  bool recent_load = last_load_ms != 0 && now - last_load_ms < FAN_RUN_ON_MS;
+  fan_duty = (recent_load || hottest >= FAN_FULL_TEMP_C) ? FAN_FULL_DUTY : FAN_IDLE_DUTY;
+
+  Wire1.beginTransmission(FAN_CONTROLLER_I2C_ADDRESS);
+  for (byte i = 0; i < FAN_COUNT; i++) {
+    Wire1.write(fan_duty);
+  }
+  bool sent = Wire1.endTransmission() == 0;
+
+  uint8_t reply[7];
+  bool received = sent && Wire1.requestFrom((uint8_t) FAN_CONTROLLER_I2C_ADDRESS, sizeof(reply)) == sizeof(reply);
+  if (received) {
+    for (byte i = 0; i < sizeof(reply); i++) {
+      reply[i] = Wire1.read();
+    }
+  }
+  if (!received) {
+    fan_status = -1;
+    if (!fan_controller_warned) {
+      Serial.println("WARNING:FAN_CONTROLLER_NOT_RESPONDING");
+      fan_controller_warned = true;
+    }
+    return;
+  }
+  fan_controller_warned = false;
+
+  for (byte i = 0; i < FAN_COUNT; i++) {
+    fan_rpm[i] = reply[i * 2] | (reply[i * 2 + 1] << 8);
+  }
+  fan_status = reply[6];
+
+  for (byte i = 0; i < FAN_COUNT; i++) {
+    uint8_t bit = 1 << i;
+    if ((fan_status & bit) && !(fan_stall_warned & bit)) {
+      Serial.print("WARNING:FAN_STALL:fan");
+      Serial.println(i + 1);
+      fan_stall_warned |= bit;
+    } else if (!(fan_status & bit)) {
+      fan_stall_warned &= ~bit;
+    }
+  }
+}
+
 void print_log_header() {
-  Serial.print("H,ms,batt_v,batt_i,v5_rail,req_i,fet_total_i,gain_corr,fet_avg_t");
+  Serial.print("H,ms,batt_v,batt_i,v5_rail,req_i,fet_total_i,gain_corr,fet_avg_t,fan_duty,fan1_rpm,fan2_rpm,fan3_rpm,fan_status");
   for (int i = 0; i < MOSFET_COUNT; i++) {
     Serial.print(",i");
     Serial.print(i);
@@ -495,6 +578,14 @@ void log_data() {
   Serial.print(gain_correction, 4);
   Serial.print(',');
   Serial.print(mosfet_avg_temp, 1);
+  Serial.print(',');
+  Serial.print(fan_duty);
+  for (byte i = 0; i < FAN_COUNT; i++) {
+    Serial.print(',');
+    Serial.print(fan_rpm[i]);
+  }
+  Serial.print(',');
+  Serial.print(fan_status);
   for (int i = 0; i < MOSFET_COUNT; i++) {
     Serial.print(',');
     Serial.print(mosfet_currents[i], 2);
