@@ -160,15 +160,24 @@ const int MOSFET_COUNT = 32;
 // stops talking for 2 s (including while latched in shut_down), the Minima runs the fans at 100%.
 const byte FAN_COUNT = 3;
 const unsigned long FAN_UPDATE_MS = 250; // How often to send the duty and read the RPMs
-const uint8_t FAN_IDLE_DUTY = 30; // % when idle and cool
-const uint8_t FAN_FULL_DUTY = 100;
-const float FAN_FULL_TEMP_C = 35.0; // Any MOSFET at or above this: full speed
-const unsigned long FAN_RUN_ON_MS = 60000; // Keep full speed this long after the load stops (heatsink soak)
-uint8_t fan_duty = FAN_FULL_DUTY; // Last duty sent
+// The duty ramps linearly between FAN_IDLE_DUTY and FAN_FULL_DUTY on two inputs, and the higher one wins:
+//   temperature: hottest MOSFET from FAN_RAMP_START_C (idle) to FAN_RAMP_FULL_C (full)
+//   load power:  battery volts x MOSFET amps from 0 W (idle) to FAN_LOAD_FULL_W (full)
+// Temperature alone lags: at full load the heatsink heats faster than the thermistors can follow, so the
+// load term spins the fans up the moment current starts. After the load stops, the hot heatsink keeps the
+// temperature term up, so the fans keep cooling it down. Going up is immediate; coming down is limited to
+// FAN_RAMP_DOWN_PER_S so the fans don't hunt or surge on every playback spike.
+const float FAN_IDLE_DUTY = 30.0; // %
+const float FAN_FULL_DUTY = 100.0; // %
+const float FAN_RAMP_START_C = 30.0;
+const float FAN_RAMP_FULL_C = 45.0; // Well below the 60 C trip
+const float FAN_LOAD_FULL_W = 1500.0; // ~125 A at 12 V
+const float FAN_RAMP_DOWN_PER_S = 4.0; // % per second (100% to 30% in about 18 s)
+float fan_duty_f = FAN_FULL_DUTY; // Smoothed duty
+uint8_t fan_duty = (uint8_t) FAN_FULL_DUTY; // Last duty sent (whole percent)
 uint16_t fan_rpm[FAN_COUNT] = {0, 0, 0};
 int fan_status = -1; // Minima's status byte (bits 0-2 = fan stalled, bit 7 = its failsafe); -1 = no reply
 unsigned long last_fan_update_ms = 0;
-unsigned long last_load_ms = 0; // millis() when current was last flowing (0 = not since power-up)
 bool fan_controller_warned = false;
 uint8_t fan_stall_warned = 0; // Bit per fan, so each stall is reported once
 const float SHUNT_RESISTANCES[MOSFET_COUNT] = {0.0093, 0.0095, 0.0095, 0.0095, 
@@ -485,15 +494,17 @@ float temperature(float voltage) {
   return steinhart - 273.15;
 }
 
-// Every FAN_UPDATE_MS: pick a duty, send it to the Minima, and read back the RPMs and status.
-// Full speed while current flows, for FAN_RUN_ON_MS afterward, or while any MOSFET is at FAN_FULL_TEMP_C
-// or hotter; otherwise FAN_IDLE_DUTY. A missing controller or a stalled fan is a warning, not a shutdown:
-// the 60 C over-temperature trip still protects the MOSFETs.
+// Linear map of x from [x0, x1] onto [FAN_IDLE_DUTY, FAN_FULL_DUTY], clamped at both ends.
+float fan_ramp(float x, float x0, float x1) {
+  float fraction = constrain((x - x0) / (x1 - x0), 0.0f, 1.0f);
+  return FAN_IDLE_DUTY + fraction * (FAN_FULL_DUTY - FAN_IDLE_DUTY);
+}
+
+// Every FAN_UPDATE_MS: pick a duty (see FAN_RAMP_START_C above), send it to the Minima, and read back the
+// RPMs and status. A missing controller or a stalled fan is a warning, not a shutdown: the 60 C
+// over-temperature trip still protects the MOSFETs.
 void update_fans() {
   unsigned long now = millis();
-  if (current_requested > 0.0 || mosfet_current_total > 2.0) {
-    last_load_ms = now | 1; // | 1 so a millis() of exactly 0 doesn't read as "never"
-  }
   if (now - last_fan_update_ms < FAN_UPDATE_MS) {
     return;
   }
@@ -505,8 +516,12 @@ void update_fans() {
       hottest = mosfet_temperatures[i]; // TEMPERATURE_SATURATED (999) counts as hot
     }
   }
-  bool recent_load = last_load_ms != 0 && now - last_load_ms < FAN_RUN_ON_MS;
-  fan_duty = (recent_load || hottest >= FAN_FULL_TEMP_C) ? FAN_FULL_DUTY : FAN_IDLE_DUTY;
+  float load_w = max(robot_battery_v, 0.0f) * max(mosfet_current_total, 0.0f);
+  float target = max(fan_ramp(hottest, FAN_RAMP_START_C, FAN_RAMP_FULL_C), fan_ramp(load_w, 0.0, FAN_LOAD_FULL_W));
+
+  float max_step_down = FAN_RAMP_DOWN_PER_S * FAN_UPDATE_MS / 1000.0;
+  fan_duty_f = (target >= fan_duty_f) ? target : max(target, fan_duty_f - max_step_down);
+  fan_duty = (uint8_t) (fan_duty_f + 0.5);
 
   Wire1.beginTransmission(FAN_CONTROLLER_I2C_ADDRESS);
   for (byte i = 0; i < FAN_COUNT; i++) {
