@@ -5,6 +5,195 @@
 	(uuid "b438f129-7f05-4839-bffa-d15d31f5e672")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Device:R_US"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_US"
+				(at -2.54 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.016 -0.254 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor, US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_US_0_1"
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 1.016 1.905) (xy 0 1.524) (xy -1.016 1.143) (xy 0 0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762) (xy 1.016 0.381) (xy 0 0) (xy -1.016 -0.381) (xy 0 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762) (xy 1.016 -1.143) (xy 0 -1.524) (xy -1.016 -1.905) (xy 0 -2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.286) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_US_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Motor:Fan_4pin"
 			(pin_names
 				(offset 0)
@@ -1587,6 +1776,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -1703,19 +2031,67 @@
 			(embedded_fonts no)
 		)
 	)
+	(junction
+		(at 171.45 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "13f49db8-fa43-49e7-944a-80a9732f34ad")
+	)
+	(junction
+		(at 177.8 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1740ed05-5c07-42ad-a6b0-5ee8c70abd49")
+	)
+	(junction
+		(at 172.72 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "792c214a-a741-4c0f-b457-63273d17ef61")
+	)
 	(wire
 		(pts
-			(xy 173.99 132.08) (xy 193.04 132.08)
+			(xy 190.5 113.03) (xy 171.45 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0c178c08-9c90-4e89-949e-cd398e04b1b3")
+		(uuid "0093d680-1f18-46c4-bb95-2f6a2fc41081")
 	)
 	(wire
 		(pts
-			(xy 83.82 76.2) (xy 83.82 83.82)
+			(xy 144.78 76.2) (xy 173.99 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0324994b-3279-4fbb-9997-4aa4cbedb14a")
+	)
+	(wire
+		(pts
+			(xy 190.5 73.66) (xy 177.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0de09239-3401-4eb8-91cf-66da6673995c")
+	)
+	(wire
+		(pts
+			(xy 190.5 127) (xy 190.5 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1348dc5b-7ae5-4460-88f3-cc88c52f54bf")
+	)
+	(wire
+		(pts
+			(xy 83.82 76.2) (xy 83.82 80.01)
 		)
 		(stroke
 			(width 0)
@@ -1725,13 +2101,33 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 78.74) (xy 85.09 87.63)
+			(xy 85.09 78.74) (xy 85.09 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "1ec0501c-9abf-4158-a5d4-e514cbc83654")
+	)
+	(wire
+		(pts
+			(xy 76.2 111.76) (xy 93.98 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "273d01f9-e954-422a-bc61-7e05ee41c027")
+	)
+	(wire
+		(pts
+			(xy 172.72 68.58) (xy 172.72 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ab9f252-1b02-48b6-aab9-912c4658ea1e")
 	)
 	(wire
 		(pts
@@ -1755,6 +2151,16 @@
 	)
 	(wire
 		(pts
+			(xy 190.5 95.25) (xy 190.5 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d3edf98-b3cf-48c2-977e-419a20d2040b")
+	)
+	(wire
+		(pts
 			(xy 93.98 78.74) (xy 85.09 78.74)
 		)
 		(stroke
@@ -1775,7 +2181,27 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 87.63) (xy 68.58 87.63)
+			(xy 76.2 111.76) (xy 76.2 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44cd4f3e-bb6f-4e9a-a567-fa11d01e81aa")
+	)
+	(wire
+		(pts
+			(xy 172.72 62.23) (xy 193.04 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44eadbf0-415d-41a3-b087-c5befcce9aee")
+	)
+	(wire
+		(pts
+			(xy 85.09 83.82) (xy 68.58 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1795,7 +2221,27 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 71.12) (xy 162.56 71.12)
+			(xy 193.04 95.25) (xy 190.5 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "593a5a66-822c-4b69-83dd-6490448aadd4")
+	)
+	(wire
+		(pts
+			(xy 167.64 132.08) (xy 193.04 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66198a1f-c30d-4660-a424-8b6dc38fc973")
+	)
+	(wire
+		(pts
+			(xy 144.78 71.12) (xy 173.99 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1812,6 +2258,26 @@
 			(type default)
 		)
 		(uuid "6ca313ec-3b23-4b18-b516-049d539bface")
+	)
+	(wire
+		(pts
+			(xy 76.2 95.25) (xy 68.58 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72e3152a-f198-4857-8cc4-0396925b63c5")
+	)
+	(wire
+		(pts
+			(xy 144.78 73.66) (xy 177.8 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "737f2e1e-ae3a-4008-8795-a99162e63cf1")
 	)
 	(wire
 		(pts
@@ -1835,23 +2301,53 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 80.01) (xy 74.93 80.01)
+			(xy 173.99 71.12) (xy 173.99 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9458e4ee-aeaf-4ba6-841b-4c7c02a7e963")
+		(uuid "925fdda9-abce-4b5d-b524-4e04e7d96041")
 	)
 	(wire
 		(pts
-			(xy 78.74 111.76) (xy 93.98 111.76)
+			(xy 171.45 83.82) (xy 171.45 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9a3bf724-4f54-4e7e-906e-213f10900fbc")
+		(uuid "938c4aa3-dfbf-4ebd-b4e1-1872d3d2cf51")
+	)
+	(wire
+		(pts
+			(xy 144.78 68.58) (xy 172.72 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0051a44-e69e-4148-ba20-02344859bc55")
+	)
+	(wire
+		(pts
+			(xy 167.64 132.08) (xy 167.64 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a842b660-d561-4488-8e45-7c3564495a7e")
+	)
+	(wire
+		(pts
+			(xy 173.99 76.2) (xy 173.99 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbabb170-77ee-471f-9fb1-893caeabc3e5")
 	)
 	(wire
 		(pts
@@ -1875,13 +2371,43 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 83.82) (xy 68.58 83.82)
+			(xy 193.04 127) (xy 190.5 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbe84af2-5f82-40d5-a935-bbc1654e1532")
+	)
+	(wire
+		(pts
+			(xy 144.78 83.82) (xy 171.45 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddf2af39-2b19-40b0-87fb-eb0438d1ff90")
+	)
+	(wire
+		(pts
+			(xy 83.82 80.01) (xy 68.58 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "f0e12830-8b12-42bd-870c-051201cee7a7")
+	)
+	(wire
+		(pts
+			(xy 167.64 86.36) (xy 144.78 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f91c56f8-b6f2-4678-810b-f18efc8cd08b")
 	)
 	(wire
 		(pts
@@ -1892,66 +2418,6 @@
 			(type default)
 		)
 		(uuid "facedb11-d60e-4d26-aa97-048ca580e689")
-	)
-	(label "Fan PWM Control"
-		(at 162.56 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "334d1d2f-7a5e-464b-82ac-28842c008408")
-	)
-	(label "Fan PWM Control"
-		(at 173.99 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7db1ee74-a041-45d0-993c-520c3ea4a6e8")
-	)
-	(label "+5V"
-		(at 74.93 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9ed0f800-8d0a-4aa1-aab5-4cac7db278d2")
-	)
-	(label "Fan PWM Control"
-		(at 173.99 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ab77e202-fb50-4e37-8369-64fa80e52005")
-	)
-	(label "Fan PWM Control"
-		(at 173.99 100.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c75a3893-456e-4cb2-9027-5df34e93d645")
-	)
-	(label "+5V"
-		(at 78.74 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cd9b1646-4fe2-45ad-8109-92ad21f5875a")
 	)
 	(hierarchical_label "Low Ground"
 		(shape bidirectional)
@@ -1996,6 +2462,163 @@
 			(justify right)
 		)
 		(uuid "9e307bb1-889f-4323-8145-22cd5fe06563")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 165.1 62.23 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "071a7bc5-b069-45d7-b2db-32a06c246f9c")
+		(property "Reference" "#PWR5V06"
+			(at 168.91 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 161.544 62.23 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 165.1 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1f1de647-af9a-4fd4-938b-d612e391027b")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "#PWR5V06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 171.45 116.84 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27a79939-3f16-4dcc-8c21-4726a075441b")
+		(property "Reference" "R312"
+			(at 177.292 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k Ohm"
+			(at 177.292 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.434 116.586 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 171.45 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 171.45 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a685cf20-3c79-431b-a6ed-011bcece184e")
+		)
+		(pin "1"
+			(uuid "f4603ded-f3db-44d6-95ef-831305e6b598")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "R312")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Motor:Fan_4pin")
@@ -2080,6 +2703,84 @@
 			(project "Battery Tester"
 				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
 					(reference "M3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 171.45 120.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e5b5f62-a349-4011-add6-2b5d8752550d")
+		(property "Reference" "#PWR5V013"
+			(at 171.45 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 172.974 124.968 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 171.45 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 171.45 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 171.45 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d477c356-cec7-43bf-a751-ff356289cad4")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "#PWR5V013")
 					(unit 1)
 				)
 			)
@@ -2237,6 +2938,85 @@
 			(project "Battery Tester"
 				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
 					(reference "#PWR12V07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 177.8 77.47 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "662883de-8cf7-460b-ae9c-8cdb23aa1198")
+		(property "Reference" "R311"
+			(at 183.642 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k Ohm"
+			(at 183.642 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.784 77.216 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "95bc092b-d86c-48b1-b82f-1e971f906076")
+		)
+		(pin "1"
+			(uuid "37179406-4116-4dda-aca8-39e9aa1d448b")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "R311")
 					(unit 1)
 				)
 			)
@@ -2822,6 +3602,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 168.91 62.23 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "be109ed0-c1f1-41ed-8067-d6d967ecabbf")
+		(property "Reference" "R310"
+			(at 168.91 55.88 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k Ohm"
+			(at 168.91 58.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 168.656 63.246 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 168.91 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "77b00e1a-b7fd-4bc6-b5a9-a9fa6ea2df49")
+		)
+		(pin "1"
+			(uuid "65cef685-d5a6-43e1-af4b-a644fca60234")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "R310")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Motor:Fan_4pin")
 		(at 200.66 64.77 0)
 		(unit 1)
@@ -2904,6 +3763,84 @@
 			(project "Battery Tester"
 				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
 					(reference "M1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 177.8 81.28 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cb58c2b3-5ca6-4751-a801-4df355c68c48")
+		(property "Reference" "#PWR5V07"
+			(at 177.8 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 179.324 85.598 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "73be4f47-2d1f-4bb6-9dc0-145a77665e62")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/e662228b-9b6e-4884-a170-852e6bb56fd2"
+					(reference "#PWR5V07")
 					(unit 1)
 				)
 			)
@@ -3154,7 +4091,7 @@
 			)
 		)
 		(pin "B1" bidirectional
-			(at 68.58 83.82 0)
+			(at 68.58 80.01 0)
 			(uuid "9de4bec1-2217-454e-90ca-052d8ed4ef94")
 			(effects
 				(font
@@ -3164,7 +4101,7 @@
 			)
 		)
 		(pin "B2" bidirectional
-			(at 68.58 87.63 0)
+			(at 68.58 83.82 0)
 			(uuid "6cbce5f9-dede-46bd-accc-fcddcada1e93")
 			(effects
 				(font
@@ -3174,7 +4111,7 @@
 			)
 		)
 		(pin "B3" bidirectional
-			(at 68.58 91.44 0)
+			(at 68.58 87.63 0)
 			(uuid "c9e22ada-0988-4189-b8f0-7a68aca08fa4")
 			(effects
 				(font
@@ -3184,7 +4121,7 @@
 			)
 		)
 		(pin "B4" bidirectional
-			(at 68.58 95.25 0)
+			(at 68.58 91.44 0)
 			(uuid "a1a74f02-77d4-4c59-8044-fe8e4ff7d2a9")
 			(effects
 				(font
@@ -3194,7 +4131,7 @@
 			)
 		)
 		(pin "High +" bidirectional
-			(at 68.58 80.01 0)
+			(at 68.58 95.25 0)
 			(uuid "5a5bd910-b8a6-4725-acfc-08d987babb3a")
 			(effects
 				(font
