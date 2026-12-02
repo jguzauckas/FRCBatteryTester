@@ -1904,6 +1904,158 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 208.28 110.49)
@@ -6846,7 +6998,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 128.27 102.87 0)
+		(at 128.27 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6857,7 +7009,7 @@
 		(fields_autoplaced yes)
 		(uuid "7479eea3-80b4-429a-a3c5-78999551266b")
 		(property "Reference" "#PWR076"
-			(at 128.27 106.68 0)
+			(at 128.27 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6868,7 +7020,7 @@
 			)
 		)
 		(property "Value" "RBT +12V"
-			(at 128.27 97.79 0)
+			(at 128.27 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6878,7 +7030,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 102.87 0)
+			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6889,7 +7041,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 102.87 0)
+			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6900,7 +7052,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 128.27 102.87 0)
+			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7848,7 +8000,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 129.54 31.75 0)
+		(at 129.54 24.13 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7859,7 +8011,7 @@
 		(fields_autoplaced yes)
 		(uuid "93b35b43-46b1-4bf0-9d50-b58166dd964f")
 		(property "Reference" "#PWR012"
-			(at 129.54 35.56 0)
+			(at 129.54 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7870,7 +8022,7 @@
 			)
 		)
 		(property "Value" "RBT +12V"
-			(at 129.54 26.67 0)
+			(at 129.54 19.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7880,7 +8032,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 31.75 0)
+			(at 129.54 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7891,7 +8043,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 31.75 0)
+			(at 129.54 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7902,7 +8054,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 129.54 31.75 0)
+			(at 129.54 24.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9279,7 +9431,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 236.22 30.48 0)
+		(at 236.22 22.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9290,7 +9442,7 @@
 		(fields_autoplaced yes)
 		(uuid "b7e69d53-a4fc-421f-9f0e-e8f53f3427de")
 		(property "Reference" "#PWR014"
-			(at 236.22 34.29 0)
+			(at 236.22 26.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9301,7 +9453,7 @@
 			)
 		)
 		(property "Value" "RBT +12V"
-			(at 236.22 25.4 0)
+			(at 236.22 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9311,7 +9463,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 236.22 30.48 0)
+			(at 236.22 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9322,7 +9474,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 30.48 0)
+			(at 236.22 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9333,7 +9485,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 236.22 30.48 0)
+			(at 236.22 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11486,7 +11638,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 236.22 102.87 0)
+		(at 236.22 95.25 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11497,7 +11649,7 @@
 		(fields_autoplaced yes)
 		(uuid "ed3720f9-3eff-47de-8795-85d476b6d790")
 		(property "Reference" "#PWR0146"
-			(at 236.22 106.68 0)
+			(at 236.22 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11508,7 +11660,7 @@
 			)
 		)
 		(property "Value" "RBT +12V"
-			(at 236.22 97.79 0)
+			(at 236.22 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11518,7 +11670,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 236.22 102.87 0)
+			(at 236.22 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11529,7 +11681,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 102.87 0)
+			(at 236.22 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11540,7 +11692,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 236.22 102.87 0)
+			(at 236.22 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12673,6 +12825,434 @@
 				)
 				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/c983cb7b-6356-4bba-9242-c904eca51af1"
 					(reference "C70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 129.54 27.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d4df2b7-6620-4ad7-8f47-610c820159ed")
+		(property "Reference" "F"
+			(at 131.572 27.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "20A ATM"
+			(at 127.635 27.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127.762 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "20 A mini blade (ATM) fuse, inline holder in this MOSFET's drain lead"
+			(at 129.54 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b951f5fa-a214-4e28-b156-2dd0177f1a00")
+		)
+		(pin "2"
+			(uuid "0bf66b1e-dd01-47d4-8690-12b6e2fe7ae7")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F3")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F7")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F11")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F15")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F19")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F23")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F27")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 236.22 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ace09de6-b73e-410f-9b10-e18934192a17")
+		(property "Reference" "F"
+			(at 238.252 26.67 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "20A ATM"
+			(at 234.315 26.67 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.442 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "20 A mini blade (ATM) fuse, inline holder in this MOSFET's drain lead"
+			(at 236.22 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cb368e3c-f3a2-4b20-b925-e7c185a11f7d")
+		)
+		(pin "2"
+			(uuid "2303d34c-1730-486c-b92d-615fbc244d8f")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F4")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F8")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F12")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F16")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F20")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F24")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F28")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 128.27 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "de6be1cb-d4d8-479b-ad9f-642e3c46d500")
+		(property "Reference" "F"
+			(at 130.302 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "20A ATM"
+			(at 126.365 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 126.492 99.06 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 128.27 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "20 A mini blade (ATM) fuse, inline holder in this MOSFET's drain lead"
+			(at 128.27 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f0870f96-2bb2-4021-ae85-061bc65802ab")
+		)
+		(pin "2"
+			(uuid "7e43ee0c-09b7-4209-b393-f6e3f42cfa44")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F5")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F9")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F13")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F17")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F21")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F25")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F29")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 236.22 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b9d37648-47d3-4478-bf1d-de2c0bb1cd7c")
+		(property "Reference" "F"
+			(at 238.252 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "20A ATM"
+			(at 234.315 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.442 99.06 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "20 A mini blade (ATM) fuse, inline holder in this MOSFET's drain lead"
+			(at 236.22 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f317c77-9a26-4f1e-a04f-d7f72257be86")
+		)
+		(pin "2"
+			(uuid "88f60de8-e272-42de-ad2d-63ee9ebeca88")
+		)
+		(instances
+			(project "Battery Tester"
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F6")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F10")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F14")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/01158f46-9ac2-4c7f-b361-0693f946b381/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F18")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/47fc3f47-85cc-4960-ac9b-c53349ae4d8d"
+					(reference "F22")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/c983cb7b-6356-4bba-9242-c904eca51af1"
+					(reference "F26")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/b2e8d07d-cbd1-4bfa-a593-9a1377dfd73f"
+					(reference "F30")
+					(unit 1)
+				)
+				(path "/625d3230-dac1-4eb0-b967-6016d0166323/c25cb8f3-126f-4019-a19e-3f2f45933c4e/af4bcc4d-be44-4cd0-8041-44522a33e8a7/5cdc9f58-b218-47f4-8bc4-6ae22dbe5e1e"
+					(reference "F34")
 					(unit 1)
 				)
 			)
